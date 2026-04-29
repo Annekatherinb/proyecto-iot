@@ -7,7 +7,7 @@ sys.path.append('/home/ec2-user/api')  # para reutilizar get_parameter.py
 
 from get_parameter import get_ssm_parameter
 
-# ── Conexión a PostgreSQL ────────────────────────────────────────────────────
+#Conexión a PostgreSQL 
 
 def get_db_connection():
     postgres_ip = get_ssm_parameter(
@@ -34,7 +34,7 @@ def update_task_status(task_id: str, status: str):
     cur.close()
     conn.close()
 
-# ── Procesamiento del mensaje ────────────────────────────────────────────────
+#Procesamiento del mensaje─────────────────────────────────────────────
 
 def process_task(task_id: str, payload: str):
     """
@@ -44,16 +44,13 @@ def process_task(task_id: str, payload: str):
     print(f"[WORKER] Procesando tarea {task_id}...")
     print(f"[WORKER] Payload: {payload}")
 
-    # Simula que el trabajo tarda 2 segundos
+    
     time.sleep(2)
 
-    # Aquí puedes agregar lógica real:
-    # - Llamar a un sensor IoT
-    # - Transformar datos
-    # - Guardar resultados en otra tabla
+    
     print(f"[WORKER] Tarea {task_id} completada.")
 
-# ── Callback de RabbitMQ ─────────────────────────────────────────────────────
+# Callback de RabbitMQ 
 
 def on_message(channel, method, properties, body):
     """
@@ -85,7 +82,7 @@ def on_message(channel, method, properties, body):
             pass
         channel.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
 
-# ── Loop principal ───────────────────────────────────────────────────────────
+
 
 def main():
     rabbitmq_ip = get_ssm_parameter(
@@ -116,5 +113,5 @@ def main():
     print("[WORKER] Esperando mensajes. Ctrl+C para salir.")
     channel.start_consuming()
 
-if __name__ == "__main__":
-    main()
+
+main()

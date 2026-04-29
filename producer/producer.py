@@ -5,7 +5,7 @@ import requests
 import boto3
 from botocore.exceptions import ClientError
 
-# ── Leer el DNS del ALB desde Parameter Store (igual que hace el profesor) ──
+# Leer el DNS del ALB desde Parameter Store
 
 def get_ssm_parameter(name: str, default: str = None) -> str:
     client = boto3.client("ssm", region_name="us-east-1")
@@ -18,7 +18,6 @@ def get_ssm_parameter(name: str, default: str = None) -> str:
             return default
         raise
 
-# ── Generador de eventos IoT sintéticos ─────────────────────────────────────
 
 def generate_event():
     """
@@ -33,7 +32,6 @@ def generate_event():
         "timestamp": time.time()
     }
 
-# ── Envío del evento a la API ────────────────────────────────────────────────
 
 def send_event(api_base_url: str):
     event = generate_event()
@@ -54,7 +52,6 @@ def send_event(api_base_url: str):
     except requests.exceptions.RequestException as e:
         print(f"[PRODUCER] Error enviando evento: {e}")
 
-# ── Loop principal ───────────────────────────────────────────────────────────
 
 def main():
     alb_dns = get_ssm_parameter(
@@ -68,9 +65,8 @@ def main():
 
     while True:
         send_event(api_base_url)
-        # Espera entre 3 y 8 segundos entre eventos (simula sensores reales)
         interval = random.randint(3, 8)
         time.sleep(interval)
 
-if __name__ == "__main__":
-    main()
+
+main()
